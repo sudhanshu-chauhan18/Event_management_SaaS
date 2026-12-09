@@ -1,19 +1,34 @@
 # ER diagram
 
-The schema grows each phase. Current entities and relationships:
+The schema grows each phase. Current entities:
+
+## organizations (Phase 1)
 
 ```
-(Phase 0: no domain entities yet — scaffolding only.)
+organizations
+─────────────────────────────
+id              BIGINT  PK
+name            VARCHAR NOT NULL
+email           VARCHAR NOT NULL  UNIQUE (uk_org_email)
+phone           VARCHAR NOT NULL
+password_hash   VARCHAR NOT NULL        -- BCrypt
+description     TEXT
+logo_url        VARCHAR
+role            VARCHAR NOT NULL        -- ORGANIZATION | ADMIN
+active          BOOLEAN NOT NULL
+created_at      TIMESTAMP NOT NULL
+updated_at      TIMESTAMP NOT NULL
 ```
 
-Planned relationships (filled in as entities land):
+## Planned relationships (added as entities land)
 
 ```
-Organization 1───* Event
-Event 1───* TicketCategory
-Event 1───1 LandingPage 1───* LandingSection
-Event 1───* FormField
-Event 1───* Registration *───1 TicketCategory
+organizations 1───* events
+events        1───* ticket_categories
+events        1───1 landing_pages      1───* landing_sections
+events        1───* form_fields
+events        1───* registrations       *───1 ticket_categories
 ```
 
-Full column-level diagram is added in Phase 1 (Organization) onward.
+Every row below `organizations` carries an `organization_id` (directly or via
+`event`) so all data is scoped to one tenant.

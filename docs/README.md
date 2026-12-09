@@ -6,7 +6,8 @@ changed live.
 
 ## Phase write-ups
 - [Phase 0 — Project scaffolding](phase00-scaffolding.md)
-- _Phase 1 — Organization registration & authentication (coming next)_
+- [Phase 1 — Organization registration & authentication](phase01-auth.md)
+- _Phase 2 — Organization dashboard (coming next)_
 
 ## Reference
 - [ER diagram](er-diagram.md) — database schema, grows each phase
