@@ -49,6 +49,37 @@ created_at        TIMESTAMP NOT NULL
 updated_at        TIMESTAMP NOT NULL
 ```
 
+## landing_pages & landing_sections (Phase 4)
+
+```
+landing_pages
+─────────────────────────────
+id                BIGINT  PK
+event_id          BIGINT  FK → events (fk_landing_event)  UNIQUE   -- one page per event
+template          VARCHAR NOT NULL        -- CLASSIC | MODERN
+primary_color     VARCHAR
+secondary_color   VARCHAR
+background_color  VARCHAR
+text_color        VARCHAR
+font_family       VARCHAR
+hero_heading      VARCHAR
+hero_subheading   VARCHAR
+created_at        TIMESTAMP
+updated_at        TIMESTAMP
+
+landing_sections
+─────────────────────────────
+id                BIGINT  PK
+landing_page_id   BIGINT  FK → landing_pages (fk_section_landing)
+section_type      VARCHAR NOT NULL        -- ABOUT | HIGHLIGHTS | SCHEDULE | SPEAKERS | SPONSORS | GALLERY | VENUE | FAQS | CONTACT
+title             VARCHAR
+sort_order        INT     NOT NULL         -- vertical position
+enabled           BOOLEAN NOT NULL         -- show/hide
+content           TEXT                     -- JSON body (shape depends on section_type)
+created_at        TIMESTAMP
+updated_at        TIMESTAMP
+```
+
 ## Planned relationships (added as entities land)
 
 ```

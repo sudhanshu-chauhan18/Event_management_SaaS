@@ -14,8 +14,13 @@ Updated at the end of each phase.
   upload, React list/create/edit/detail UI. Verified by `EventOwnershipTest`
   (3 tests incl. cross-org access control).
 
+- **Phase 4 — Landing page builder (Module 4):** template picker (Classic/Modern),
+  color/font customization, hero text, 9 section types with add/edit/reorder/
+  hide/delete, image uploads, and faithful preview (shared renderer). Flexible
+  JSON section content. Verified by `LandingBuilderTest`.
+
 ## In progress
-- Phase 4 — Landing page builder (the most important module).
+- Phase 5 — Dynamic registration form builder (next, pending your go-ahead).
 
 ## Build-order note
 Dashboards (Modules 2 & 9) aggregate registrations, so they are built after the

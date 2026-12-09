@@ -8,7 +8,8 @@ changed live.
 - [Phase 0 — Project scaffolding](phase00-scaffolding.md)
 - [Phase 1 — Organization registration & authentication](phase01-auth.md)
 - [Phase 3 — Event creation](phase03-event-creation.md)
-- _Phase 4 — Landing page builder (next; dashboards built after data modules)_
+- [Phase 4 — Landing page builder](phase04-landing-builder.md)
+- _Phase 5 — Dynamic registration form builder (next)_
 
 ## Reference
 - [ER diagram](er-diagram.md) — database schema, grows each phase
