@@ -10,11 +10,20 @@ Updated at the end of each phase.
   support. React auth context, protected routes, login/signup UI, reusable UI
   kit. Verified by `AuthFlowTest` (2 passing integration tests).
 
+- **Phase 3 — Event creation (Module 3):** org-scoped event CRUD, banner/logo
+  upload, React list/create/edit/detail UI. Verified by `EventOwnershipTest`
+  (3 tests incl. cross-org access control).
+
 ## In progress
-- Phase 2 — Organization dashboard (stats).
+- Phase 4 — Landing page builder (the most important module).
+
+## Build-order note
+Dashboards (Modules 2 & 9) aggregate registrations, so they are built after the
+data modules (landing/form/tickets/publishing/registration) exist — avoiding a
+half-built dashboard. Every module ships, documented by its number.
 
 ## Not started
-- Phases 3–11 (see [docs/README.md](README.md)).
+- Phases 4–11 (see [docs/README.md](README.md)).
 
 ## Known issues
 - JWT has no refresh token (24h expiry then re-login) — intentional simplification.

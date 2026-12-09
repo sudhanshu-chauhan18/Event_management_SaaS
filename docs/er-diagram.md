@@ -20,6 +20,35 @@ created_at      TIMESTAMP NOT NULL
 updated_at      TIMESTAMP NOT NULL
 ```
 
+## events (Phase 3)
+
+```
+events
+─────────────────────────────
+id                BIGINT  PK
+organization_id   BIGINT  FK → organizations (fk_event_org)   [indexed]
+name              VARCHAR NOT NULL
+description        TEXT
+category          VARCHAR
+event_date        DATE
+start_time        TIME
+end_time          TIME
+mode              VARCHAR NOT NULL        -- OFFLINE | ONLINE
+venue             VARCHAR
+online_url        VARCHAR
+organizer_name    VARCHAR
+organizer_email   VARCHAR
+organizer_phone   VARCHAR
+contact_email     VARCHAR
+contact_phone     VARCHAR
+banner_url        VARCHAR
+logo_url          VARCHAR
+promo_video_url   VARCHAR
+status            VARCHAR NOT NULL        -- DRAFT | PUBLISHED | CLOSED | CANCELLED | TAKEN_DOWN
+created_at        TIMESTAMP NOT NULL
+updated_at        TIMESTAMP NOT NULL
+```
+
 ## Planned relationships (added as entities land)
 
 ```

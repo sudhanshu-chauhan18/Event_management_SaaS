@@ -6,7 +6,9 @@ import { PageLoader } from './components/ui'
 import Login from './pages/auth/Login'
 import Signup from './pages/auth/Signup'
 import Dashboard from './pages/Dashboard'
-import Events from './pages/Events'
+import EventsList from './pages/events/EventsList'
+import EventForm from './pages/events/EventForm'
+import EventDetail from './pages/events/EventDetail'
 import NotFound from './pages/NotFound'
 
 // Redirects already-logged-in users away from the login/signup pages.
@@ -29,7 +31,10 @@ export default function App() {
           <Route element={<ProtectedRoute />}>
             <Route element={<AppLayout />}>
               <Route path="/dashboard" element={<Dashboard />} />
-              <Route path="/events" element={<Events />} />
+              <Route path="/events" element={<EventsList />} />
+              <Route path="/events/new" element={<EventForm />} />
+              <Route path="/events/:id" element={<EventDetail />} />
+              <Route path="/events/:id/edit" element={<EventForm />} />
             </Route>
           </Route>
 
