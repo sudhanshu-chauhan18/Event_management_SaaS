@@ -1,0 +1,30 @@
+# Documentation index
+
+Each phase below has a write-up explaining **how that module works** — the data
+model, the API, the UI, and the reasoning — so every feature can be explained and
+changed live.
+
+## Phase write-ups
+- [Phase 0 — Project scaffolding](phase00-scaffolding.md)
+- _Phase 1 — Organization registration & authentication (coming next)_
+
+## Reference
+- [ER diagram](er-diagram.md) — database schema, grows each phase
+- [Status](status.md) — features completed / skipped / known issues
+- [Assumptions](assumptions.md) — decisions made where the brief was open-ended
+
+## How the phases map to the assignment modules
+
+| Module (brief) | Phase |
+|----------------|-------|
+| 1. Organization registration & authentication | Phase 1 |
+| 2. Organization dashboard | Phase 2 |
+| 3. Event creation | Phase 3 |
+| 4. Landing page builder | Phase 4 |
+| 5. Dynamic registration form builder | Phase 5 |
+| 6. Ticket categories & capacity | Phase 6 |
+| 7. Publishing & public link | Phase 7 |
+| 8. Participant registration | Phase 8 |
+| 9. Event management dashboard | Phase 9 |
+| 10. Admin panel (bonus) | Phase 10 |
+| 11. UI/UX | Phase 11 (cross-cutting) |
