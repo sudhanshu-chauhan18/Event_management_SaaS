@@ -9,6 +9,9 @@ export const eventsApi = {
   update: (id, payload) => api.put(`/api/events/${id}`, payload).then((r) => r.data),
   remove: (id) => api.delete(`/api/events/${id}`).then((r) => r.data),
 
+  publish: (id) => api.post(`/api/events/${id}/publish`).then((r) => r.data),
+  unpublish: (id) => api.post(`/api/events/${id}/unpublish`).then((r) => r.data),
+
   uploadBanner: (id, file) => {
     const fd = new FormData()
     fd.append('file', file)

@@ -31,8 +31,14 @@ Updated at the end of each phase.
   landing preview. Guard rails: can't shrink capacity below issued or delete an
   issued category. Verified by `TicketCategoryTest`.
 
+- **Phase 7 — Publishing & public link (Module 7):** publish/unpublish with an
+  unguessable public slug (stable across republish), anonymous public page at
+  `/e/{slug}` reusing the landing + form renderers, single assembled public payload
+  (enabled sections + active tickets + form fields; owner-only fields excluded),
+  copyable link in the UI. Verified by `PublishFlowTest`.
+
 ## In progress
-- Phase 7 — Publishing & public link (next, pending your go-ahead).
+- Phase 8 — Participant registration (next, pending your go-ahead).
 
 ## Build-order note
 Dashboards (Modules 2 & 9) aggregate registrations, so they are built after the

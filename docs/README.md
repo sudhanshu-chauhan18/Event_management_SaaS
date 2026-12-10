@@ -11,7 +11,8 @@ changed live.
 - [Phase 4 — Landing page builder](phase04-landing-builder.md)
 - [Phase 5 — Dynamic registration form builder](phase05-form-builder.md)
 - [Phase 6 — Ticket categories & capacity](phase06-tickets.md)
-- _Phase 7 — Publishing & public link (next)_
+- [Phase 7 — Publishing & public link](phase07-publishing.md)
+- _Phase 8 — Participant registration (next)_
 
 ## Reference
 - [ER diagram](er-diagram.md) — database schema, grows each phase

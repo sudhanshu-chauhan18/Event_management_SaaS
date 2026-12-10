@@ -30,6 +30,8 @@ public record EventResponse(
         String logoUrl,
         String promoVideoUrl,
         EventStatus status,
+        String publicSlug,
+        Instant publishedAt,
         Instant createdAt,
         Instant updatedAt
 ) {
@@ -55,6 +57,8 @@ public record EventResponse(
                 e.getLogoUrl(),
                 e.getPromoVideoUrl(),
                 e.getStatus(),
+                e.getPublicSlug(),
+                e.getPublishedAt(),
                 e.getCreatedAt(),
                 e.getUpdatedAt()
         );

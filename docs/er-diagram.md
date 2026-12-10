@@ -45,6 +45,8 @@ banner_url        VARCHAR
 logo_url          VARCHAR
 promo_video_url   VARCHAR
 status            VARCHAR NOT NULL        -- DRAFT | PUBLISHED | CLOSED | CANCELLED | TAKEN_DOWN
+public_slug       VARCHAR UNIQUE          -- Phase 7: shareable public id (null until first publish)
+published_at      TIMESTAMP               -- Phase 7: first publish time (null if never)
 created_at        TIMESTAMP NOT NULL
 updated_at        TIMESTAMP NOT NULL
 ```

@@ -12,6 +12,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
@@ -74,6 +75,13 @@ public class Event extends BaseEntity {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private EventStatus status = EventStatus.DRAFT;
+
+    /** Unguessable public identifier used in the shareable link; set on first publish. */
+    @Column(unique = true)
+    private String publicSlug;
+
+    /** When the event was first published (null while never published). */
+    private Instant publishedAt;
 
     public Event() {
     }
@@ -230,5 +238,21 @@ public class Event extends BaseEntity {
 
     public void setStatus(EventStatus status) {
         this.status = status;
+    }
+
+    public String getPublicSlug() {
+        return publicSlug;
+    }
+
+    public void setPublicSlug(String publicSlug) {
+        this.publicSlug = publicSlug;
+    }
+
+    public Instant getPublishedAt() {
+        return publishedAt;
+    }
+
+    public void setPublishedAt(Instant publishedAt) {
+        this.publishedAt = publishedAt;
     }
 }

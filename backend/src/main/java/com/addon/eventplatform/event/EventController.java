@@ -67,6 +67,16 @@ public class EventController {
         return Map.of("message", "Event deleted");
     }
 
+    @PostMapping("/{id}/publish")
+    public EventResponse publish(@AuthenticationPrincipal OrgPrincipal me, @PathVariable Long id) {
+        return eventService.publish(me.getId(), id);
+    }
+
+    @PostMapping("/{id}/unpublish")
+    public EventResponse unpublish(@AuthenticationPrincipal OrgPrincipal me, @PathVariable Long id) {
+        return eventService.unpublish(me.getId(), id);
+    }
+
     @PostMapping("/{id}/banner")
     public Map<String, String> uploadBanner(@AuthenticationPrincipal OrgPrincipal me,
                                             @PathVariable Long id,

@@ -16,6 +16,11 @@ public interface EventRepository extends JpaRepository<Event, Long> {
     /** Ownership-safe single fetch: returns empty if the event belongs to another org. */
     Optional<Event> findByIdAndOrganizationId(Long id, Long organizationId);
 
+    /** Public lookup by shareable slug (used by the anonymous public page). */
+    Optional<Event> findByPublicSlug(String publicSlug);
+
+    boolean existsByPublicSlug(String publicSlug);
+
     long countByOrganizationId(Long organizationId);
 
     long countByOrganizationIdAndStatus(Long organizationId, EventStatus status);

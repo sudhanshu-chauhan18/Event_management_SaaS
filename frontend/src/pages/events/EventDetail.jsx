@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { eventsApi, formatDate, formatTime, STATUS_COLORS } from '../../api/events'
+import { publicUrl } from '../../api/public'
 import { errorMessage } from '../../api/client'
 import { Alert, Badge, Button, Card, PageLoader } from '../../components/ui'
 
@@ -20,6 +21,8 @@ export default function EventDetail() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [deleting, setDeleting] = useState(false)
+  const [publishing, setPublishing] = useState(false)
+  const [copied, setCopied] = useState(false)
 
   useEffect(() => {
     eventsApi
@@ -28,6 +31,31 @@ export default function EventDetail() {
       .catch((e) => setError(errorMessage(e)))
       .finally(() => setLoading(false))
   }, [id])
+
+  async function togglePublish() {
+    setPublishing(true)
+    setError('')
+    try {
+      const updated = event.status === 'PUBLISHED'
+        ? await eventsApi.unpublish(id)
+        : await eventsApi.publish(id)
+      setEvent(updated)
+    } catch (e) {
+      setError(errorMessage(e))
+    } finally {
+      setPublishing(false)
+    }
+  }
+
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(publicUrl(event.publicSlug))
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      /* clipboard may be blocked; the link is visible to copy manually */
+    }
+  }
 
   async function handleDelete() {
     if (!window.confirm('Delete this event? This cannot be undone.')) return
@@ -86,8 +114,47 @@ export default function EventDetail() {
         </div>
       </Card>
 
-      {/* Tabs placeholder — landing builder, form builder, tickets, participants
-          are added as those phases land. */}
+      {/* Publishing (Module 7) */}
+      <Card className="p-6">
+        <div className="flex items-start justify-between gap-4 flex-wrap">
+          <div>
+            <h2 className="font-semibold text-slate-900 flex items-center gap-2">
+              Publishing
+              {event.status === 'PUBLISHED'
+                ? <Badge color="green">Live</Badge>
+                : <Badge color="slate">Not published</Badge>}
+            </h2>
+            <p className="text-sm text-slate-500 mt-1">
+              {event.status === 'PUBLISHED'
+                ? 'Anyone with the link can view this page and register.'
+                : 'Publish to get a shareable public link. Drafts stay private.'}
+            </p>
+          </div>
+          <Button
+            variant={event.status === 'PUBLISHED' ? 'secondary' : 'success'}
+            onClick={togglePublish}
+            loading={publishing}
+          >
+            {event.status === 'PUBLISHED' ? 'Unpublish' : 'Publish event'}
+          </Button>
+        </div>
+
+        {event.status === 'PUBLISHED' && event.publicSlug && (
+          <div className="mt-4 flex items-center gap-2 flex-wrap">
+            <code className="flex-1 min-w-0 truncate rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-700">
+              {publicUrl(event.publicSlug)}
+            </code>
+            <Button size="sm" variant="secondary" onClick={copyLink}>
+              {copied ? '✓ Copied' : 'Copy link'}
+            </Button>
+            <a href={publicUrl(event.publicSlug)} target="_blank" rel="noreferrer">
+              <Button size="sm">Open ↗</Button>
+            </a>
+          </div>
+        )}
+      </Card>
+
+      {/* Section tabs — participants arrives in Phase 8/9. */}
       <div className="flex gap-1 border-b border-slate-200 text-sm font-medium">
         <span className="px-4 py-2 border-b-2 border-indigo-600 text-indigo-700">Overview</span>
         <Link to={`/events/${id}/landing`} className="px-4 py-2 text-slate-600 hover:text-indigo-700">Landing page</Link>

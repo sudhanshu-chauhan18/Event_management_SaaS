@@ -13,6 +13,7 @@ import LandingBuilder from './pages/events/LandingBuilder'
 import LandingPreview from './pages/events/LandingPreview'
 import FormBuilder from './pages/events/FormBuilder'
 import TicketsManager from './pages/events/TicketsManager'
+import PublicEventPage from './pages/public/PublicEventPage'
 import NotFound from './pages/NotFound'
 
 // Redirects already-logged-in users away from the login/signup pages.
@@ -30,6 +31,9 @@ export default function App() {
         <Routes>
           <Route path="/login" element={<PublicOnly><Login /></PublicOnly>} />
           <Route path="/signup" element={<PublicOnly><Signup /></PublicOnly>} />
+
+          {/* Anonymous public event page (no auth, no app shell) */}
+          <Route path="/e/:slug" element={<PublicEventPage />} />
 
           {/* Authenticated organization area */}
           <Route element={<ProtectedRoute />}>

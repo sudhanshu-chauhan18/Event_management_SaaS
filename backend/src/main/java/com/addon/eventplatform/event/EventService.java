@@ -11,7 +11,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.time.Instant;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Event CRUD. EVERY method is scoped to the authenticated organization's id, so
@@ -60,6 +62,32 @@ public class EventService {
         return EventResponse.from(eventRepository.save(event));
     }
 
+    /**
+     * Publish an event: assign a shareable public slug on first publish and flip
+     * the status to PUBLISHED. Re-publishing reuses the same slug (so a shared link
+     * keeps working). Requires a name, which every event has.
+     */
+    @Transactional
+    public EventResponse publish(Long orgId, Long eventId) {
+        Event event = getOwned(orgId, eventId);
+        if (event.getPublicSlug() == null) {
+            event.setPublicSlug(generateUniqueSlug(event.getName()));
+        }
+        if (event.getPublishedAt() == null) {
+            event.setPublishedAt(Instant.now());
+        }
+        event.setStatus(EventStatus.PUBLISHED);
+        return EventResponse.from(eventRepository.save(event));
+    }
+
+    /** Take a published event offline. The public link stops working but the slug is kept. */
+    @Transactional
+    public EventResponse unpublish(Long orgId, Long eventId) {
+        Event event = getOwned(orgId, eventId);
+        event.setStatus(EventStatus.DRAFT);
+        return EventResponse.from(eventRepository.save(event));
+    }
+
     @Transactional
     public void delete(Long orgId, Long eventId) {
         Event event = getOwned(orgId, eventId);
@@ -97,6 +125,24 @@ public class EventService {
     public Event getOwned(Long orgId, Long eventId) {
         return eventRepository.findByIdAndOrganizationId(eventId, orgId)
                 .orElseThrow(() -> new ResourceNotFoundException("Event not found"));
+    }
+
+    /** Build "my-event-name-<random>" and retry the suffix until it's unique. */
+    private String generateUniqueSlug(String name) {
+        String base = name == null ? "event" : name.toLowerCase(Locale.ROOT)
+                .replaceAll("[^a-z0-9]+", "-")
+                .replaceAll("(^-|-$)", "");
+        if (base.isBlank()) base = "event";
+        if (base.length() > 60) base = base.substring(0, 60);
+        for (int i = 0; i < 20; i++) {
+            String suffix = Long.toString(Math.abs(java.util.UUID.randomUUID().getMostSignificantBits()), 36);
+            String candidate = base + "-" + suffix.substring(0, Math.min(6, suffix.length()));
+            if (!eventRepository.existsByPublicSlug(candidate)) {
+                return candidate;
+            }
+        }
+        // Extremely unlikely fallback: fully random slug.
+        return "event-" + java.util.UUID.randomUUID().toString().substring(0, 12);
     }
 
     private void apply(Event e, EventRequest req) {
