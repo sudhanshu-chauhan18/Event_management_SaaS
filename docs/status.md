@@ -25,8 +25,14 @@ Updated at the end of each phase.
   range rules (bonus), default-seeded Name/Email/Phone, live preview, and the form
   auto-rendered on the landing page. Verified by `FormBuilderTest`.
 
+- **Phase 6 — Tickets & capacity (Module 6):** per-event ticket categories (free or
+  paid), optional capacity limits, server-computed availability/sold-out, active
+  toggle, reorder, default-seeded General Admission, and ticket options shown on the
+  landing preview. Guard rails: can't shrink capacity below issued or delete an
+  issued category. Verified by `TicketCategoryTest`.
+
 ## In progress
-- Phase 6 — Tickets & capacity (next, pending your go-ahead).
+- Phase 7 — Publishing & public link (next, pending your go-ahead).
 
 ## Build-order note
 Dashboards (Modules 2 & 9) aggregate registrations, so they are built after the

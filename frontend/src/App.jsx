@@ -12,6 +12,7 @@ import EventDetail from './pages/events/EventDetail'
 import LandingBuilder from './pages/events/LandingBuilder'
 import LandingPreview from './pages/events/LandingPreview'
 import FormBuilder from './pages/events/FormBuilder'
+import TicketsManager from './pages/events/TicketsManager'
 import NotFound from './pages/NotFound'
 
 // Redirects already-logged-in users away from the login/signup pages.
@@ -41,6 +42,7 @@ export default function App() {
               <Route path="/events/:id/landing" element={<LandingBuilder />} />
               <Route path="/events/:id/landing/preview" element={<LandingPreview />} />
               <Route path="/events/:id/form" element={<FormBuilder />} />
+              <Route path="/events/:id/tickets" element={<TicketsManager />} />
             </Route>
           </Route>
 

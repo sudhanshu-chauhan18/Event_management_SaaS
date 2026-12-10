@@ -92,7 +92,7 @@ export default function EventDetail() {
         <span className="px-4 py-2 border-b-2 border-indigo-600 text-indigo-700">Overview</span>
         <Link to={`/events/${id}/landing`} className="px-4 py-2 text-slate-600 hover:text-indigo-700">Landing page</Link>
         <Link to={`/events/${id}/form`} className="px-4 py-2 text-slate-600 hover:text-indigo-700">Registration form</Link>
-        <span className="px-4 py-2 text-slate-400">Tickets</span>
+        <Link to={`/events/${id}/tickets`} className="px-4 py-2 text-slate-600 hover:text-indigo-700">Tickets</Link>
         <span className="px-4 py-2 text-slate-400">Participants</span>
       </div>
 

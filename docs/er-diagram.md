@@ -102,6 +102,27 @@ created_at    TIMESTAMP
 updated_at    TIMESTAMP
 ```
 
+## ticket_categories (Phase 6)
+
+```
+ticket_categories
+─────────────────────────────
+id            BIGINT  PK
+event_id      BIGINT  FK → events (fk_ticket_event)   [indexed]
+name          VARCHAR NOT NULL        -- "General", "VIP", …
+description   VARCHAR
+price         DECIMAL(10,2) NOT NULL   -- 0 = free
+capacity      INT                       -- null = unlimited
+sold          INT     NOT NULL          -- issued so far (incremented in Phase 8)
+sort_order    INT     NOT NULL
+active        BOOLEAN NOT NULL
+created_at    TIMESTAMP
+updated_at    TIMESTAMP
+```
+
+Computed in the API (not stored): `available = capacity − sold`,
+`soldOut = sold >= capacity`, `free = price == 0`.
+
 ## Planned relationships (added as entities land)
 
 ```
