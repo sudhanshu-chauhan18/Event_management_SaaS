@@ -19,8 +19,14 @@ Updated at the end of each phase.
   hide/delete, image uploads, and faithful preview (shared renderer). Flexible
   JSON section content. Verified by `LandingBuilderTest`.
 
+- **Phase 5 — Registration form builder (Module 5):** per-event dynamic form —
+  add/remove/reorder fields, required/optional, 10 field types (incl. file-upload
+  bonus), custom options for choice fields, email/phone format + min/max length &
+  range rules (bonus), default-seeded Name/Email/Phone, live preview, and the form
+  auto-rendered on the landing page. Verified by `FormBuilderTest`.
+
 ## In progress
-- Phase 5 — Dynamic registration form builder (next, pending your go-ahead).
+- Phase 6 — Tickets & capacity (next, pending your go-ahead).
 
 ## Build-order note
 Dashboards (Modules 2 & 9) aggregate registrations, so they are built after the
@@ -35,7 +41,9 @@ half-built dashboard. Every module ships, documented by its number.
 
 ## Bonus delivered so far
 - Backend integration tests (rubric "tests" bonus) starting in Phase 1.
+- Multiple landing-page templates (Classic/Modern, Phase 4).
+- File-upload form field type + custom validation rules (min/max length & range, Phase 5).
 
 ## Bonus planned
 - Admin panel (Module 10), QR-code ticket, registrations-over-time chart,
-  file-upload form fields, multiple landing-page templates, drag-and-drop reorder.
+  drag-and-drop reorder.

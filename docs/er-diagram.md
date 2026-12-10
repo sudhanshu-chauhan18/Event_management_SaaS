@@ -80,6 +80,28 @@ created_at        TIMESTAMP
 updated_at        TIMESTAMP
 ```
 
+## form_fields (Phase 5)
+
+```
+form_fields
+─────────────────────────────
+id            BIGINT  PK
+event_id      BIGINT  FK → events (fk_field_event)   [indexed]
+label         VARCHAR NOT NULL
+field_type    VARCHAR NOT NULL        -- SHORT_TEXT | LONG_TEXT | EMAIL | PHONE | NUMBER | DROPDOWN | RADIO | CHECKBOX | DATE | FILE
+required      BOOLEAN NOT NULL
+sort_order    INT     NOT NULL         -- display position
+placeholder   VARCHAR
+help_text     VARCHAR
+options       TEXT                      -- JSON array of strings (choice types only)
+min_length    INT                       -- bonus custom rule (text)
+max_length    INT                       -- bonus custom rule (text)
+min_value     DOUBLE                    -- bonus custom rule (number)
+max_value     DOUBLE                    -- bonus custom rule (number)
+created_at    TIMESTAMP
+updated_at    TIMESTAMP
+```
+
 ## Planned relationships (added as entities land)
 
 ```

@@ -9,7 +9,8 @@ changed live.
 - [Phase 1 — Organization registration & authentication](phase01-auth.md)
 - [Phase 3 — Event creation](phase03-event-creation.md)
 - [Phase 4 — Landing page builder](phase04-landing-builder.md)
-- _Phase 5 — Dynamic registration form builder (next)_
+- [Phase 5 — Dynamic registration form builder](phase05-form-builder.md)
+- _Phase 6 — Ticket categories & capacity (next)_
 
 ## Reference
 - [ER diagram](er-diagram.md) — database schema, grows each phase
