@@ -51,10 +51,10 @@ export default function Dashboard() {
 
       {/* Headline counters */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <Stat label="Total events" value={data.totalEvents} icon="🗓️" />
-        <Stat label="Published" value={data.publishedEvents} icon="🌐" accent="text-green-600" />
-        <Stat label="Drafts" value={data.draftEvents} icon="✏️" accent="text-slate-600" />
-        <Stat label="Registrations" value={data.totalRegistrations} icon="🎟️" accent="text-indigo-600" />
+        <Stat label="Total events" value={data.totalEvents} icon="🗓️" tint="bg-slate-100" />
+        <Stat label="Published" value={data.publishedEvents} icon="🌐" tint="bg-emerald-50" accent="text-emerald-600" />
+        <Stat label="Drafts" value={data.draftEvents} icon="✏️" tint="bg-amber-50" accent="text-amber-600" />
+        <Stat label="Registrations" value={data.totalRegistrations} icon="🎟️" tint="bg-indigo-50" accent="text-indigo-600" />
       </div>
 
       <div className="grid lg:grid-cols-3 gap-6">
@@ -67,11 +67,17 @@ export default function Dashboard() {
             <div className="h-72">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={chartData} margin={{ top: 4, right: 8, left: -16, bottom: 4 }}>
+                  <defs>
+                    <linearGradient id="barBrand" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#6366f1" />
+                      <stop offset="100%" stopColor="#7c3aed" />
+                    </linearGradient>
+                  </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="#eef2f7" vertical={false} />
                   <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#64748b' }} interval={0} />
                   <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: '#64748b' }} />
-                  <Tooltip cursor={{ fill: '#f8fafc' }} />
-                  <Bar dataKey="registrations" fill="#4f46e5" radius={[4, 4, 0, 0]} maxBarSize={48} />
+                  <Tooltip cursor={{ fill: '#f8fafc' }} contentStyle={{ borderRadius: 12, border: '1px solid #e2e8f0', boxShadow: '0 4px 16px rgba(15,23,42,0.08)' }} />
+                  <Bar dataKey="registrations" fill="url(#barBrand)" radius={[6, 6, 0, 0]} maxBarSize={48} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -127,14 +133,16 @@ export default function Dashboard() {
   )
 }
 
-function Stat({ label, value, icon, accent = 'text-slate-900' }) {
+function Stat({ label, value, icon, accent = 'text-slate-900', tint = 'bg-slate-100' }) {
   return (
-    <Card className="p-5">
-      <div className="flex items-center justify-between">
-        <span className="text-sm text-slate-500">{label}</span>
-        <span className="text-lg">{icon}</span>
+    <Card hover className="p-5">
+      <div className="flex items-center gap-3">
+        <span className={`inline-flex items-center justify-center w-10 h-10 rounded-xl text-xl ${tint}`}>
+          {icon}
+        </span>
+        <span className="text-sm font-medium text-slate-500">{label}</span>
       </div>
-      <p className={`mt-2 text-3xl font-bold ${accent}`}>{value ?? 0}</p>
+      <p className={`mt-3 text-3xl font-extrabold tracking-tight ${accent}`}>{value ?? 0}</p>
     </Card>
   )
 }

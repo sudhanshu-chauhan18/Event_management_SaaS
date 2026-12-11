@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { errorMessage } from '../../api/client'
 import { Alert, Button, Card, Label, TextInput, Textarea } from '../../components/ui'
+import AuthShell from '../../components/AuthShell'
 
 export default function Signup() {
   const { signup } = useAuth()
@@ -52,18 +53,20 @@ export default function Signup() {
   }
 
   return (
-    <div className="min-h-full flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-lg">
-        <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-indigo-600 text-white text-xl font-bold mb-3">
-            E
-          </div>
-          <h1 className="text-2xl font-bold text-slate-900">Create your organization</h1>
-          <p className="text-slate-500 mt-1">Start publishing events in minutes</p>
-        </div>
-
-        <Card className="p-6">
-          <form onSubmit={handleSubmit} className="space-y-4">
+    <AuthShell
+      title="Create your organization"
+      subtitle="Start publishing events in minutes"
+      footer={
+        <>
+          Already have an account?{' '}
+          <Link to="/login" className="text-indigo-600 font-semibold hover:underline">
+            Sign in
+          </Link>
+        </>
+      }
+    >
+      <Card className="p-6 sm:p-7">
+        <form onSubmit={handleSubmit} className="space-y-4">
             <Alert type="error">{error}</Alert>
 
             <div>
@@ -108,19 +111,11 @@ export default function Signup() {
               </div>
             </div>
 
-            <Button type="submit" loading={loading} className="w-full" size="lg">
-              Create account
-            </Button>
-          </form>
-        </Card>
-
-        <p className="text-center text-sm text-slate-500 mt-6">
-          Already have an account?{' '}
-          <Link to="/login" className="text-indigo-600 font-medium hover:underline">
-            Sign in
-          </Link>
-        </p>
-      </div>
-    </div>
+          <Button type="submit" loading={loading} className="w-full" size="lg">
+            Create account
+          </Button>
+        </form>
+      </Card>
+    </AuthShell>
   )
 }

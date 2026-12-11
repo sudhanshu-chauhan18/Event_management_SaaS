@@ -50,8 +50,8 @@ export default function EventsList() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {events.map((ev) => (
             <Link key={ev.id} to={`/events/${ev.id}`}>
-              <Card className="overflow-hidden hover:shadow-md transition h-full flex flex-col">
-                <div className="h-32 bg-slate-100 relative">
+              <Card hover className="overflow-hidden h-full flex flex-col">
+                <div className="h-32 bg-gradient-to-br from-slate-100 to-slate-200 relative">
                   {ev.bannerUrl ? (
                     <img src={ev.bannerUrl} alt="" className="w-full h-full object-cover" />
                   ) : (
@@ -60,7 +60,7 @@ export default function EventsList() {
                     </div>
                   )}
                   <div className="absolute top-2 right-2">
-                    <Badge color={STATUS_COLORS[ev.status]}>{ev.status}</Badge>
+                    <Badge color={STATUS_COLORS[ev.status]} dot>{ev.status}</Badge>
                   </div>
                 </div>
                 <div className="p-4 flex-1 flex flex-col">
