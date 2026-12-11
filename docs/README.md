@@ -13,7 +13,8 @@ changed live.
 - [Phase 6 — Ticket categories & capacity](phase06-tickets.md)
 - [Phase 7 — Publishing & public link](phase07-publishing.md)
 - [Phase 8 — Registration & confirmation](phase08-registration.md)
-- _Phase 9 — Event management dashboard (next)_
+- [Phase 9 — Event management & analytics (Modules 9 + 2)](phase09-event-management.md)
+- _Phase 10 — Admin panel (bonus, optional next)_
 
 ## Reference
 - [ER diagram](er-diagram.md) — database schema, grows each phase
@@ -25,13 +26,13 @@ changed live.
 | Module (brief) | Phase |
 |----------------|-------|
 | 1. Organization registration & authentication | Phase 1 |
-| 2. Organization dashboard | Phase 2 |
+| 2. Organization dashboard | Phase 9 (built with Module 9, once registration data existed) |
 | 3. Event creation | Phase 3 |
 | 4. Landing page builder | Phase 4 |
 | 5. Dynamic registration form builder | Phase 5 |
 | 6. Ticket categories & capacity | Phase 6 |
 | 7. Publishing & public link | Phase 7 |
 | 8. Participant registration | Phase 8 |
-| 9. Event management dashboard | Phase 9 |
+| 9. Event management dashboard | Phase 9 (participants, search/filter, CSV, charts) |
 | 10. Admin panel (bonus) | Phase 10 |
 | 11. UI/UX | Phase 11 (cross-cutting) |

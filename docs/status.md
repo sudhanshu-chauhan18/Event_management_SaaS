@@ -45,9 +45,17 @@ Updated at the end of each phase.
   registration window (start/end dates) + max-registrations cap, and organizer
   **Close/Reopen registrations**. Verified by `RegistrationFlowTest`.
 
+- **Phase 9 — Event management & analytics (Modules 9 + 2):** read-only analytics
+  over existing data. Per-event: participant list with search (name/email/ID) +
+  ticket filter, stats (total/capacity/seats), registrations-over-time line chart,
+  ticket-breakdown bars, per-registration detail view, and **CSV export** (dynamic
+  columns from the form, UTF-8 BOM). Org dashboard (Module 2): totals, by-event bar
+  chart, upcoming events, recent-registrations feed. Ownership-checked on every
+  endpoint. Verified by `DashboardFlowTest` (2 tests).
+
 ## In progress
-- Phase 9 — Event management & analytics (next, pending your go-ahead): per-event
-  participant list, search/filter, CSV export, registrations-over-time chart.
+- Core modules (1–9) complete. Remaining are bonus/polish: Phase 10 (admin panel,
+  bonus) and Phase 11 (UI/UX, cross-cutting) — pending your go-ahead.
 
 ## Build-order note
 Dashboards (Modules 2 & 9) aggregate registrations, so they are built after the
@@ -55,16 +63,22 @@ data modules (landing/form/tickets/publishing/registration) exist — avoiding a
 half-built dashboard. Every module ships, documented by its number.
 
 ## Not started
-- Phases 4–11 (see [docs/README.md](README.md)).
+- Phase 10 — Admin panel (bonus) and Phase 11 — UI/UX polish (cross-cutting).
+  See [docs/README.md](README.md).
 
 ## Known issues
 - JWT has no refresh token (24h expiry then re-login) — intentional simplification.
+- Frontend production bundle is a single chunk (~850 KB) now that Recharts is
+  included — informational Vite warning only; code-splitting could be added in
+  Phase 11 if desired.
 
 ## Bonus delivered so far
-- Backend integration tests (rubric "tests" bonus) starting in Phase 1.
+- Backend integration tests (rubric "tests" bonus) — 13 tests across all modules.
 - Multiple landing-page templates (Classic/Modern, Phase 4).
 - File-upload form field type + custom validation rules (min/max length & range, Phase 5).
 - **QR-code ticket** on the confirmation page (Phase 8).
+- **Registrations-over-time chart** + registrations-by-event chart (Phase 9).
+- **CSV export** of participants (Phase 9).
 
 ## Bonus planned
-- Admin panel (Module 10), registrations-over-time chart, drag-and-drop reorder.
+- Admin panel (Module 10), drag-and-drop reorder.

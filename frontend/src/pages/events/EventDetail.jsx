@@ -202,13 +202,13 @@ export default function EventDetail() {
         )}
       </Card>
 
-      {/* Section tabs — participants arrives in Phase 8/9. */}
+      {/* Section tabs */}
       <div className="flex gap-1 border-b border-slate-200 text-sm font-medium">
         <span className="px-4 py-2 border-b-2 border-indigo-600 text-indigo-700">Overview</span>
         <Link to={`/events/${id}/landing`} className="px-4 py-2 text-slate-600 hover:text-indigo-700">Landing page</Link>
         <Link to={`/events/${id}/form`} className="px-4 py-2 text-slate-600 hover:text-indigo-700">Registration form</Link>
         <Link to={`/events/${id}/tickets`} className="px-4 py-2 text-slate-600 hover:text-indigo-700">Tickets</Link>
-        <span className="px-4 py-2 text-slate-400">Participants</span>
+        <Link to={`/events/${id}/participants`} className="px-4 py-2 text-slate-600 hover:text-indigo-700">Participants</Link>
       </div>
 
       <div className="grid md:grid-cols-2 gap-6">
