@@ -12,7 +12,24 @@ payment gateway).
 
 ---
 
+## 🎥 Demo walkthrough
+
+A ~4-minute walkthrough of the whole platform — org signup → create an event →
+landing & form builder → tickets → publish the public link → register with a QR
+ticket → dashboard analytics → admin panel.
+
+<p align="center">
+  <a href="https://youtu.be/jQ43qyaIA3w">
+    <img src="https://img.youtube.com/vi/jQ43qyaIA3w/maxresdefault.jpg" alt="Watch the demo walkthrough on YouTube" width="640">
+  </a>
+</p>
+
+<p align="center"><b><a href="https://youtu.be/jQ43qyaIA3w">▶️ Watch the full walkthrough on YouTube »</a></b></p>
+
+---
+
 ## Table of contents
+- [Demo walkthrough](#-demo-walkthrough)
 - [What it does (features)](#-what-it-does)
 - [Tech stack](#-tech-stack)
 - [Quick start (download & run)](#-quick-start-download--run)
