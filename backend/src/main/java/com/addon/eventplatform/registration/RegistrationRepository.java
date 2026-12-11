@@ -13,6 +13,17 @@ public interface RegistrationRepository extends JpaRepository<Registration, Long
 
     Optional<Registration> findByRegistrationCode(String registrationCode);
 
+    /**
+     * Like {@link #findByRegistrationCode} but eagerly fetches the event and ticket
+     * category, so the confirmation DTO can be built outside an open session
+     * (open-in-view is disabled). Without the fetch-join, reading those lazy
+     * associations in the controller throws LazyInitializationException.
+     */
+    @Query("select r from Registration r "
+            + "left join fetch r.event left join fetch r.ticketCategory "
+            + "where r.registrationCode = :code")
+    Optional<Registration> findByRegistrationCodeWithRefs(@Param("code") String code);
+
     boolean existsByRegistrationCode(String registrationCode);
 
     long countByEventId(Long eventId);

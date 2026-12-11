@@ -45,7 +45,8 @@ public class PublicRegistrationController {
 
     @GetMapping("/registrations/{code}")
     public RegistrationConfirmationResponse confirmation(@PathVariable String code) {
-        return registrationRepository.findByRegistrationCode(code)
+        // Fetch-join the event + ticket so the DTO builds outside an open session.
+        return registrationRepository.findByRegistrationCodeWithRefs(code)
                 .map(RegistrationConfirmationResponse::from)
                 .orElseThrow(() -> new ResourceNotFoundException("Registration not found"));
     }
