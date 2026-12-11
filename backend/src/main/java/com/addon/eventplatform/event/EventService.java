@@ -88,6 +88,28 @@ public class EventService {
         return EventResponse.from(eventRepository.save(event));
     }
 
+    /**
+     * Close registrations: the public page stays visible but no new sign-ups are
+     * accepted. Only meaningful for a published event.
+     */
+    @Transactional
+    public EventResponse closeRegistrations(Long orgId, Long eventId) {
+        Event event = getOwned(orgId, eventId);
+        event.setStatus(EventStatus.CLOSED);
+        return EventResponse.from(eventRepository.save(event));
+    }
+
+    /** Re-open a closed event's registrations. */
+    @Transactional
+    public EventResponse reopenRegistrations(Long orgId, Long eventId) {
+        Event event = getOwned(orgId, eventId);
+        if (event.getPublicSlug() == null) {
+            event.setPublicSlug(generateUniqueSlug(event.getName()));
+        }
+        event.setStatus(EventStatus.PUBLISHED);
+        return EventResponse.from(eventRepository.save(event));
+    }
+
     @Transactional
     public void delete(Long orgId, Long eventId) {
         Event event = getOwned(orgId, eventId);
@@ -161,5 +183,8 @@ public class EventService {
         e.setContactEmail(req.contactEmail());
         e.setContactPhone(req.contactPhone());
         e.setPromoVideoUrl(req.promoVideoUrl());
+        e.setRegistrationStart(req.registrationStart());
+        e.setRegistrationEnd(req.registrationEnd());
+        e.setMaxRegistrations(req.maxRegistrations());
     }
 }

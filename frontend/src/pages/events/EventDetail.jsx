@@ -22,6 +22,7 @@ export default function EventDetail() {
   const [error, setError] = useState('')
   const [deleting, setDeleting] = useState(false)
   const [publishing, setPublishing] = useState(false)
+  const [regBusy, setRegBusy] = useState(false)
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
@@ -44,6 +45,21 @@ export default function EventDetail() {
       setError(errorMessage(e))
     } finally {
       setPublishing(false)
+    }
+  }
+
+  async function toggleRegistration() {
+    setRegBusy(true)
+    setError('')
+    try {
+      const updated = event.status === 'CLOSED'
+        ? await eventsApi.reopenRegistrations(id)
+        : await eventsApi.closeRegistrations(id)
+      setEvent(updated)
+    } catch (e) {
+      setError(errorMessage(e))
+    } finally {
+      setRegBusy(false)
     }
   }
 
@@ -150,6 +166,38 @@ export default function EventDetail() {
             <a href={publicUrl(event.publicSlug)} target="_blank" rel="noreferrer">
               <Button size="sm">Open ↗</Button>
             </a>
+          </div>
+        )}
+
+        {(event.status === 'PUBLISHED' || event.status === 'CLOSED') && (
+          <div className="mt-5 pt-5 border-t border-slate-100 flex items-start justify-between gap-4 flex-wrap">
+            <div>
+              <h3 className="font-medium text-slate-800 flex items-center gap-2">
+                Registrations
+                {event.status === 'CLOSED'
+                  ? <Badge color="amber">Closed</Badge>
+                  : <Badge color="green">Open</Badge>}
+              </h3>
+              <p className="text-sm text-slate-500 mt-1">
+                {event.registrationStart && `Opens ${formatDate(event.registrationStart)}. `}
+                {event.registrationEnd && `Closes ${formatDate(event.registrationEnd)}. `}
+                {event.maxRegistrations != null
+                  ? `Capacity: ${event.maxRegistrations} registrations.`
+                  : 'No registration cap.'}
+              </p>
+              {event.status === 'CLOSED' && (
+                <p className="text-sm text-amber-700 mt-1">
+                  The page stays viewable, but new registrations are rejected.
+                </p>
+              )}
+            </div>
+            <Button
+              variant={event.status === 'CLOSED' ? 'success' : 'secondary'}
+              onClick={toggleRegistration}
+              loading={regBusy}
+            >
+              {event.status === 'CLOSED' ? 'Reopen registrations' : 'Close registrations'}
+            </Button>
           </div>
         )}
       </Card>

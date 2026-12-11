@@ -12,7 +12,8 @@ changed live.
 - [Phase 5 — Dynamic registration form builder](phase05-form-builder.md)
 - [Phase 6 — Ticket categories & capacity](phase06-tickets.md)
 - [Phase 7 — Publishing & public link](phase07-publishing.md)
-- _Phase 8 — Participant registration (next)_
+- [Phase 8 — Registration & confirmation](phase08-registration.md)
+- _Phase 9 — Event management dashboard (next)_
 
 ## Reference
 - [ER diagram](er-diagram.md) — database schema, grows each phase

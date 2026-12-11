@@ -37,8 +37,17 @@ Updated at the end of each phase.
   (enabled sections + active tickets + form fields; owner-only fields excluded),
   copyable link in the UI. Verified by `PublishFlowTest`.
 
+- **Phase 8 — Registration & confirmation (Module 8):** anonymous public
+  registration — ticket selection, server-side form validation, **atomic** seat
+  claim (no oversell), unique `REG-XXXXXXXX` code, stored answer snapshot with
+  mirrored name/email/phone, **confirmation page + QR ticket (bonus)**, and a
+  best-effort confirmation email (console fallback in dev). Adds Module 6 gating:
+  registration window (start/end dates) + max-registrations cap, and organizer
+  **Close/Reopen registrations**. Verified by `RegistrationFlowTest`.
+
 ## In progress
-- Phase 8 — Participant registration (next, pending your go-ahead).
+- Phase 9 — Event management & analytics (next, pending your go-ahead): per-event
+  participant list, search/filter, CSV export, registrations-over-time chart.
 
 ## Build-order note
 Dashboards (Modules 2 & 9) aggregate registrations, so they are built after the
@@ -55,7 +64,7 @@ half-built dashboard. Every module ships, documented by its number.
 - Backend integration tests (rubric "tests" bonus) starting in Phase 1.
 - Multiple landing-page templates (Classic/Modern, Phase 4).
 - File-upload form field type + custom validation rules (min/max length & range, Phase 5).
+- **QR-code ticket** on the confirmation page (Phase 8).
 
 ## Bonus planned
-- Admin panel (Module 10), QR-code ticket, registrations-over-time chart,
-  drag-and-drop reorder.
+- Admin panel (Module 10), registrations-over-time chart, drag-and-drop reorder.

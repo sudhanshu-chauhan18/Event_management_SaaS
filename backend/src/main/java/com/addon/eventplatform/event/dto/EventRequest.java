@@ -2,6 +2,7 @@ package com.addon.eventplatform.event.dto;
 
 import com.addon.eventplatform.event.EventMode;
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -41,6 +42,11 @@ public record EventRequest(
         @Email(message = "Contact email must be valid") String contactEmail,
         @Size(max = 30) String contactPhone,
 
-        @Size(max = 500) String promoVideoUrl
+        @Size(max = 500) String promoVideoUrl,
+
+        // Registration window & cap (Module 6)
+        LocalDate registrationStart,
+        LocalDate registrationEnd,
+        @Min(value = 1, message = "Max registrations must be at least 1") Integer maxRegistrations
 ) {
 }

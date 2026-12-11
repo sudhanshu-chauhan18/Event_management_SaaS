@@ -83,7 +83,22 @@ public class Event extends BaseEntity {
     /** When the event was first published (null while never published). */
     private Instant publishedAt;
 
+    // ----- Registration window & cap (Module 6) -----
+    /** Registration opens on this date (null = open as soon as published). */
+    private LocalDate registrationStart;
+    /** Registration closes after this date, inclusive (null = no end date). */
+    private LocalDate registrationEnd;
+    /** Hard cap on total registrations across all tickets (null = no event-level cap). */
+    private Integer maxRegistrations;
+
     public Event() {
+    }
+
+    /** Whether the registration date window currently allows sign-ups. */
+    public boolean registrationWindowOpen(LocalDate today) {
+        if (registrationStart != null && today.isBefore(registrationStart)) return false;
+        if (registrationEnd != null && today.isAfter(registrationEnd)) return false;
+        return true;
     }
 
     // ----- getters / setters -----
@@ -254,5 +269,29 @@ public class Event extends BaseEntity {
 
     public void setPublishedAt(Instant publishedAt) {
         this.publishedAt = publishedAt;
+    }
+
+    public LocalDate getRegistrationStart() {
+        return registrationStart;
+    }
+
+    public void setRegistrationStart(LocalDate registrationStart) {
+        this.registrationStart = registrationStart;
+    }
+
+    public LocalDate getRegistrationEnd() {
+        return registrationEnd;
+    }
+
+    public void setRegistrationEnd(LocalDate registrationEnd) {
+        this.registrationEnd = registrationEnd;
+    }
+
+    public Integer getMaxRegistrations() {
+        return maxRegistrations;
+    }
+
+    public void setMaxRegistrations(Integer maxRegistrations) {
+        this.maxRegistrations = maxRegistrations;
     }
 }

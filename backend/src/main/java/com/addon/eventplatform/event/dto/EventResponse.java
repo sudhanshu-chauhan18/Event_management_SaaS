@@ -32,6 +32,9 @@ public record EventResponse(
         EventStatus status,
         String publicSlug,
         Instant publishedAt,
+        LocalDate registrationStart,
+        LocalDate registrationEnd,
+        Integer maxRegistrations,
         Instant createdAt,
         Instant updatedAt
 ) {
@@ -59,6 +62,9 @@ public record EventResponse(
                 e.getStatus(),
                 e.getPublicSlug(),
                 e.getPublishedAt(),
+                e.getRegistrationStart(),
+                e.getRegistrationEnd(),
+                e.getMaxRegistrations(),
                 e.getCreatedAt(),
                 e.getUpdatedAt()
         );

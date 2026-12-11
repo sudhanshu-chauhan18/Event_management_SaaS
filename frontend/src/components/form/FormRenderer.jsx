@@ -9,7 +9,10 @@ import { useMemo, useState } from 'react'
  *
  * With no `onSubmit`, it behaves as a non-submitting preview.
  */
-export default function FormRenderer({ fields = [], theme = {}, onSubmit, submitLabel = 'Register' }) {
+export default function FormRenderer({
+  fields = [], theme = {}, onSubmit, submitLabel = 'Register',
+  beforeFields = null, disabled = false, suppressDoneScreen = false,
+}) {
   const primary = theme.primary || '#4f46e5'
   const initial = useMemo(() => {
     const v = {}
@@ -21,6 +24,7 @@ export default function FormRenderer({ fields = [], theme = {}, onSubmit, submit
   const [errors, setErrors] = useState({})
   const [submitting, setSubmitting] = useState(false)
   const [done, setDone] = useState(false)
+  const [formError, setFormError] = useState('')
 
   function setValue(id, value) {
     setValues((v) => ({ ...v, [id]: value }))
@@ -64,6 +68,7 @@ export default function FormRenderer({ fields = [], theme = {}, onSubmit, submit
 
   async function handleSubmit(e) {
     e.preventDefault()
+    setFormError('')
     if (!validate()) return
     if (!onSubmit) {
       setDone(true) // preview mode: acknowledge without hitting the server
@@ -72,7 +77,10 @@ export default function FormRenderer({ fields = [], theme = {}, onSubmit, submit
     setSubmitting(true)
     try {
       await onSubmit(values)
-      setDone(true)
+      if (!suppressDoneScreen) setDone(true)
+    } catch (err) {
+      // onSubmit signals a submit-time problem (e.g. no ticket chosen, server rejection)
+      setFormError(err?.message || 'Could not submit. Please try again.')
     } finally {
       setSubmitting(false)
     }
@@ -82,7 +90,7 @@ export default function FormRenderer({ fields = [], theme = {}, onSubmit, submit
     return <p className="text-sm text-slate-500">No form fields have been added yet.</p>
   }
 
-  if (done) {
+  if (done && !suppressDoneScreen) {
     return (
       <div className="text-center py-6">
         <div className="text-3xl mb-2">✅</div>
@@ -97,6 +105,7 @@ export default function FormRenderer({ fields = [], theme = {}, onSubmit, submit
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
+      {beforeFields}
       {fields.map((f) => (
         <div key={f.id}>
           <label className="block text-sm font-medium text-slate-700 mb-1">
@@ -150,7 +159,11 @@ export default function FormRenderer({ fields = [], theme = {}, onSubmit, submit
         </div>
       ))}
 
-      <button type="submit" disabled={submitting}
+      {formError && (
+        <p className="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-700">{formError}</p>
+      )}
+
+      <button type="submit" disabled={submitting || disabled}
         className="w-full rounded-lg px-4 py-2.5 text-sm font-semibold text-white transition disabled:opacity-60"
         style={{ backgroundColor: primary }}>
         {submitting ? 'Submitting…' : submitLabel}

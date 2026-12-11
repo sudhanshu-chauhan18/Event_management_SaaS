@@ -77,6 +77,16 @@ public class EventController {
         return eventService.unpublish(me.getId(), id);
     }
 
+    @PostMapping("/{id}/close")
+    public EventResponse closeRegistrations(@AuthenticationPrincipal OrgPrincipal me, @PathVariable Long id) {
+        return eventService.closeRegistrations(me.getId(), id);
+    }
+
+    @PostMapping("/{id}/reopen")
+    public EventResponse reopenRegistrations(@AuthenticationPrincipal OrgPrincipal me, @PathVariable Long id) {
+        return eventService.reopenRegistrations(me.getId(), id);
+    }
+
     @PostMapping("/{id}/banner")
     public Map<String, String> uploadBanner(@AuthenticationPrincipal OrgPrincipal me,
                                             @PathVariable Long id,

@@ -21,7 +21,10 @@ public record PublicEventResponse(
         EventInfo event,
         LandingPageResponse landing,
         List<TicketCategoryResponse> tickets,
-        List<FormFieldResponse> formFields
+        List<FormFieldResponse> formFields,
+        boolean registrationOpen,
+        String registrationMessage,
+        Integer seatsRemaining
 ) {
     /** Public-facing subset of an event (no org id, no status, no timestamps). */
     public record EventInfo(

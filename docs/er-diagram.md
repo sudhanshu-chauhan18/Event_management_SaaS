@@ -47,6 +47,9 @@ promo_video_url   VARCHAR
 status            VARCHAR NOT NULL        -- DRAFT | PUBLISHED | CLOSED | CANCELLED | TAKEN_DOWN
 public_slug       VARCHAR UNIQUE          -- Phase 7: shareable public id (null until first publish)
 published_at      TIMESTAMP               -- Phase 7: first publish time (null if never)
+registration_start DATE                   -- Phase 8: registration opens (null = from the start)
+registration_end   DATE                   -- Phase 8: registration closes (null = until event)
+max_registrations  INT                    -- Phase 8: hard cap across the event (null = uncapped)
 created_at        TIMESTAMP NOT NULL
 updated_at        TIMESTAMP NOT NULL
 ```
@@ -124,6 +127,27 @@ updated_at    TIMESTAMP
 
 Computed in the API (not stored): `available = capacity − sold`,
 `soldOut = sold >= capacity`, `free = price == 0`.
+
+## registrations (Phase 8)
+
+```
+registrations
+─────────────────────────────
+id                  BIGINT  PK
+event_id            BIGINT  FK → events (idx_reg_event)   [indexed]
+ticket_category_id  BIGINT  FK → ticket_categories        -- nullable (events may have no tickets)
+registration_code   VARCHAR UNIQUE (idx_reg_code)         -- "REG-XXXXXXXX"
+participant_name    VARCHAR                                -- mirrored from answers (search/export)
+participant_email   VARCHAR
+participant_phone   VARCHAR
+answers             TEXT                                   -- JSON snapshot [{fieldId,label,type,value}]
+status              VARCHAR NOT NULL                       -- CONFIRMED | CANCELLED
+created_at          TIMESTAMP
+updated_at          TIMESTAMP
+```
+
+A registration's `ticket_category.sold` is incremented by an **atomic conditional
+`UPDATE`** at sign-up time, so capacity can never be oversold.
 
 ## Planned relationships (added as entities land)
 

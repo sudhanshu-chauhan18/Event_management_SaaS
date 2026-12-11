@@ -9,6 +9,7 @@ const EMPTY = {
   mode: 'OFFLINE', venue: '', onlineUrl: '',
   organizerName: '', organizerEmail: '', organizerPhone: '',
   contactEmail: '', contactPhone: '', promoVideoUrl: '',
+  registrationStart: '', registrationEnd: '', maxRegistrations: '',
 }
 
 export default function EventForm() {
@@ -38,6 +39,8 @@ export default function EventForm() {
           organizerName: ev.organizerName || '', organizerEmail: ev.organizerEmail || '',
           organizerPhone: ev.organizerPhone || '', contactEmail: ev.contactEmail || '',
           contactPhone: ev.contactPhone || '', promoVideoUrl: ev.promoVideoUrl || '',
+          registrationStart: ev.registrationStart || '', registrationEnd: ev.registrationEnd || '',
+          maxRegistrations: ev.maxRegistrations ?? '',
         })
       })
       .catch((e) => setError(errorMessage(e)))
@@ -57,6 +60,7 @@ export default function EventForm() {
       )
       payload.name = form.name
       payload.mode = form.mode
+      payload.maxRegistrations = form.maxRegistrations === '' ? null : Number(form.maxRegistrations)
 
       const saved = isEdit
         ? await eventsApi.update(id, payload)
@@ -143,6 +147,29 @@ export default function EventForm() {
               <TextInput id="onlineUrl" value={form.onlineUrl} onChange={set('onlineUrl')} placeholder="https://meet.example.com/…" />
             </div>
           )}
+        </Card>
+
+        {/* Registration window & capacity (Module 6) */}
+        <Card className="p-6 space-y-4">
+          <h2 className="font-semibold text-slate-900">Registration window & capacity</h2>
+          <p className="text-sm text-slate-500">
+            Optional. Leave blank for registrations to open as soon as the event is published,
+            with no end date or overall cap. Per-ticket limits are set on the Tickets tab.
+          </p>
+          <div className="grid sm:grid-cols-3 gap-4">
+            <div>
+              <Label htmlFor="registrationStart">Registration opens</Label>
+              <TextInput id="registrationStart" type="date" value={form.registrationStart} onChange={set('registrationStart')} />
+            </div>
+            <div>
+              <Label htmlFor="registrationEnd">Registration closes</Label>
+              <TextInput id="registrationEnd" type="date" value={form.registrationEnd} onChange={set('registrationEnd')} />
+            </div>
+            <div>
+              <Label htmlFor="maxRegistrations">Max registrations</Label>
+              <TextInput id="maxRegistrations" type="number" min="1" value={form.maxRegistrations} onChange={set('maxRegistrations')} placeholder="No limit" />
+            </div>
+          </div>
         </Card>
 
         {/* Organizer & contact */}

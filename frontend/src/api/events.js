@@ -11,6 +11,8 @@ export const eventsApi = {
 
   publish: (id) => api.post(`/api/events/${id}/publish`).then((r) => r.data),
   unpublish: (id) => api.post(`/api/events/${id}/unpublish`).then((r) => r.data),
+  closeRegistrations: (id) => api.post(`/api/events/${id}/close`).then((r) => r.data),
+  reopenRegistrations: (id) => api.post(`/api/events/${id}/reopen`).then((r) => r.data),
 
   uploadBanner: (id, file) => {
     const fd = new FormData()
