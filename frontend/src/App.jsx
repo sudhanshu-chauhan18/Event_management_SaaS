@@ -14,15 +14,24 @@ import LandingPreview from './pages/events/LandingPreview'
 import FormBuilder from './pages/events/FormBuilder'
 import TicketsManager from './pages/events/TicketsManager'
 import EventParticipants from './pages/events/EventParticipants'
+import AdminPanel from './pages/admin/AdminPanel'
 import PublicEventPage from './pages/public/PublicEventPage'
 import NotFound from './pages/NotFound'
 
 // Redirects already-logged-in users away from the login/signup pages.
 function PublicOnly({ children }) {
-  const { isAuthenticated, loading } = useAuth()
+  const { isAuthenticated, loading, org } = useAuth()
   if (loading) return <PageLoader />
-  if (isAuthenticated) return <Navigate to="/dashboard" replace />
+  if (isAuthenticated) return <Navigate to={org?.role === 'ADMIN' ? '/admin' : '/dashboard'} replace />
   return children
+}
+
+// Sends authenticated users to their home (admins to the admin panel).
+function HomeRedirect() {
+  const { isAuthenticated, loading, org } = useAuth()
+  if (loading) return <PageLoader />
+  if (!isAuthenticated) return <Navigate to="/login" replace />
+  return <Navigate to={org?.role === 'ADMIN' ? '/admin' : '/dashboard'} replace />
 }
 
 export default function App() {
@@ -49,10 +58,15 @@ export default function App() {
               <Route path="/events/:id/form" element={<FormBuilder />} />
               <Route path="/events/:id/tickets" element={<TicketsManager />} />
               <Route path="/events/:id/participants" element={<EventParticipants />} />
+
+              {/* Admin-only area (Module 10) */}
+              <Route element={<ProtectedRoute role="ADMIN" />}>
+                <Route path="/admin" element={<AdminPanel />} />
+              </Route>
             </Route>
           </Route>
 
-          <Route path="/" element={<Navigate to="/dashboard" replace />} />
+          <Route path="/" element={<HomeRedirect />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

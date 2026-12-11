@@ -53,9 +53,17 @@ Updated at the end of each phase.
   chart, upcoming events, recent-registrations feed. Ownership-checked on every
   endpoint. Verified by `DashboardFlowTest` (2 tests).
 
+- **Phase 10 — Admin panel (Module 10, bonus):** platform administrator, not
+  org-scoped. Seeded admin account (`AdminSeeder`, idempotent, creds from
+  `app.admin.*`). `/api/admin/**` gated by `ROLE_ADMIN`. Admin sees platform stats,
+  all events (take down → TAKEN_DOWN / restore → DRAFT) and all orgs (deactivate →
+  login blocked / reactivate; admin accounts protected). Frontend admin panel with
+  Events/Organizations tabs; admins routed to `/admin`. Verified by `AdminFlowTest`
+  (2 tests, incl. role gating + deactivation).
+
 ## In progress
-- Core modules (1–9) complete. Remaining are bonus/polish: Phase 10 (admin panel,
-  bonus) and Phase 11 (UI/UX, cross-cutting) — pending your go-ahead.
+- Core modules (1–9) + admin (10) complete. Only Phase 11 (UI/UX polish,
+  cross-cutting) remains — pending your go-ahead.
 
 ## Build-order note
 Dashboards (Modules 2 & 9) aggregate registrations, so they are built after the
@@ -63,8 +71,12 @@ data modules (landing/form/tickets/publishing/registration) exist — avoiding a
 half-built dashboard. Every module ships, documented by its number.
 
 ## Not started
-- Phase 10 — Admin panel (bonus) and Phase 11 — UI/UX polish (cross-cutting).
-  See [docs/README.md](README.md).
+- Phase 11 — UI/UX polish (cross-cutting). See [docs/README.md](README.md).
+
+## Test credentials
+- **Admin:** `admin@eventplatform.local` / `Admin@12345` (seeded on startup;
+  override via `ADMIN_EMAIL` / `ADMIN_PASSWORD`).
+- **Organization:** sign up through the app (`/signup`).
 
 ## Known issues
 - JWT has no refresh token (24h expiry then re-login) — intentional simplification.
@@ -79,6 +91,7 @@ half-built dashboard. Every module ships, documented by its number.
 - **QR-code ticket** on the confirmation page (Phase 8).
 - **Registrations-over-time chart** + registrations-by-event chart (Phase 9).
 - **CSV export** of participants (Phase 9).
+- **Admin panel** with event moderation + org activation (Module 10, Phase 10).
 
 ## Bonus planned
-- Admin panel (Module 10), drag-and-drop reorder.
+- Drag-and-drop reorder; bundle code-splitting (possible Phase 11 polish).

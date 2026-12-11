@@ -8,6 +8,8 @@ import { useAuth } from '../context/AuthContext'
 export default function AppLayout() {
   const { org, logout } = useAuth()
   const navigate = useNavigate()
+  const isAdmin = org?.role === 'ADMIN'
+  const home = isAdmin ? '/admin' : '/dashboard'
 
   function handleLogout() {
     logout()
@@ -25,19 +27,27 @@ export default function AppLayout() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-6">
-              <NavLink to="/dashboard" className="flex items-center gap-2 font-bold text-slate-900">
+              <NavLink to={home} className="flex items-center gap-2 font-bold text-slate-900">
                 <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-600 text-white">
                   E
                 </span>
                 <span className="hidden sm:inline">EventPlatform</span>
               </NavLink>
               <nav className="hidden md:flex items-center gap-1">
-                <NavLink to="/dashboard" className={navItem}>
-                  Dashboard
-                </NavLink>
-                <NavLink to="/events" className={navItem}>
-                  Events
-                </NavLink>
+                {isAdmin ? (
+                  <NavLink to="/admin" className={navItem}>
+                    Admin panel
+                  </NavLink>
+                ) : (
+                  <>
+                    <NavLink to="/dashboard" className={navItem}>
+                      Dashboard
+                    </NavLink>
+                    <NavLink to="/events" className={navItem}>
+                      Events
+                    </NavLink>
+                  </>
+                )}
               </nav>
             </div>
 

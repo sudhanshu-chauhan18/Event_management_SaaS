@@ -1,6 +1,7 @@
 package com.addon.eventplatform.event;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 
 import java.util.List;
 import java.util.Optional;
@@ -24,4 +25,14 @@ public interface EventRepository extends JpaRepository<Event, Long> {
     long countByOrganizationId(Long organizationId);
 
     long countByOrganizationIdAndStatus(Long organizationId, EventStatus status);
+
+    // ----- Admin (Module 10): platform-wide, not org-scoped -----
+
+    List<Event> findAllByOrderByCreatedAtDesc();
+
+    long countByStatus(EventStatus status);
+
+    /** Event counts grouped by owning org: [orgId, count] rows. */
+    @Query("select e.organization.id, count(e) from Event e group by e.organization.id")
+    List<Object[]> eventCountsByOrg();
 }

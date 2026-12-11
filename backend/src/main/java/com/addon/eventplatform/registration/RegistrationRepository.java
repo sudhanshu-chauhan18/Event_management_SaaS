@@ -49,4 +49,14 @@ public interface RegistrationRepository extends JpaRepository<Registration, Long
 
     /** Most recent registrations across the org's events, for the dashboard feed. */
     List<Registration> findTop8ByEvent_Organization_IdOrderByCreatedAtDesc(Long orgId);
+
+    // ----- Admin (Module 10): platform-wide -----
+
+    /** Registration counts grouped by event across the whole platform: [eventId, count]. */
+    @Query("select r.event.id, count(r) from Registration r group by r.event.id")
+    List<Object[]> countsByAllEvents();
+
+    /** Registration counts grouped by owning org across the platform: [orgId, count]. */
+    @Query("select r.event.organization.id, count(r) from Registration r group by r.event.organization.id")
+    List<Object[]> countsByAllOrgs();
 }

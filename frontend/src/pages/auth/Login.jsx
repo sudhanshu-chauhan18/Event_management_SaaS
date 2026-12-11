@@ -17,8 +17,8 @@ export default function Login() {
     setError('')
     setLoading(true)
     try {
-      await login(email.trim(), password)
-      navigate('/dashboard')
+      const loggedIn = await login(email.trim(), password)
+      navigate(loggedIn?.role === 'ADMIN' ? '/admin' : '/dashboard')
     } catch (err) {
       setError(errorMessage(err, 'Login failed'))
     } finally {
