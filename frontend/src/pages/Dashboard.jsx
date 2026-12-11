@@ -4,6 +4,7 @@ import {
   Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts'
 import { useAuth } from '../context/AuthContext'
+import useDocumentTitle from '../hooks/useDocumentTitle'
 import { dashboardApi } from '../api/dashboard'
 import { eventsApi, formatDate, STATUS_COLORS } from '../api/events'
 import { errorMessage } from '../api/client'
@@ -16,6 +17,7 @@ import { Alert, Badge, Button, Card, PageLoader } from '../components/ui'
  */
 export default function Dashboard() {
   const { org } = useAuth()
+  useDocumentTitle('Dashboard')
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')

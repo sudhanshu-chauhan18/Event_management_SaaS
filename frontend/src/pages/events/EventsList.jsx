@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { eventsApi, formatDate, formatTime, STATUS_COLORS } from '../../api/events'
 import { errorMessage } from '../../api/client'
+import useDocumentTitle from '../../hooks/useDocumentTitle'
 import { Alert, Badge, Button, Card, PageLoader } from '../../components/ui'
 
 export default function EventsList() {
+  useDocumentTitle('Events')
   const [events, setEvents] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { publicApi } from '../../api/public'
 import { errorMessage } from '../../api/client'
+import useDocumentTitle from '../../hooks/useDocumentTitle'
 import { formatPrice } from '../../api/tickets'
 import { Badge, Card, PageLoader } from '../../components/ui'
 import LandingRenderer from '../../components/landing/LandingRenderer'
@@ -27,6 +28,8 @@ export default function PublicEventPage() {
   // ----- Registration state -----
   const [selectedTicketId, setSelectedTicketId] = useState(null)
   const [confirmation, setConfirmation] = useState(null)
+
+  useDocumentTitle(data?.event?.name)
 
   useEffect(() => {
     publicApi

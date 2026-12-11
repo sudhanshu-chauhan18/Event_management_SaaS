@@ -61,17 +61,20 @@ Updated at the end of each phase.
   Events/Organizations tabs; admins routed to `/admin`. Verified by `AdminFlowTest`
   (2 tests, incl. role gating + deactivation).
 
-## In progress
-- Core modules (1–9) + admin (10) complete. Only Phase 11 (UI/UX polish,
-  cross-cutting) remains — pending your go-ahead.
+- **Phase 11 — UI/UX polish (Module 11, cross-cutting):** route-based
+  code-splitting (React.lazy + Suspense; main bundle 859 KB → 330 KB, Recharts now
+  a lazy chunk), mobile hamburger navigation (nav was desktop-only), scroll-to-top
+  on route change, per-page document titles (public page uses the event name), and
+  index.html meta (description + theme-color). Frontend-only; backend unchanged.
+
+## Project status
+- **All 11 modules complete.** Core (1–9) + admin bonus (10) + UI/UX (11).
+  15 backend integration tests green; frontend builds clean (code-split).
 
 ## Build-order note
 Dashboards (Modules 2 & 9) aggregate registrations, so they are built after the
 data modules (landing/form/tickets/publishing/registration) exist — avoiding a
 half-built dashboard. Every module ships, documented by its number.
-
-## Not started
-- Phase 11 — UI/UX polish (cross-cutting). See [docs/README.md](README.md).
 
 ## Test credentials
 - **Admin:** `admin@eventplatform.local` / `Admin@12345` (seeded on startup;
@@ -80,9 +83,6 @@ half-built dashboard. Every module ships, documented by its number.
 
 ## Known issues
 - JWT has no refresh token (24h expiry then re-login) — intentional simplification.
-- Frontend production bundle is a single chunk (~850 KB) now that Recharts is
-  included — informational Vite warning only; code-splitting could be added in
-  Phase 11 if desired.
 
 ## Bonus delivered so far
 - Backend integration tests (rubric "tests" bonus) — 13 tests across all modules.
@@ -92,6 +92,7 @@ half-built dashboard. Every module ships, documented by its number.
 - **Registrations-over-time chart** + registrations-by-event chart (Phase 9).
 - **CSV export** of participants (Phase 9).
 - **Admin panel** with event moderation + org activation (Module 10, Phase 10).
+- **Route-based code-splitting** keeping the initial bundle light (Phase 11).
 
-## Bonus planned
-- Drag-and-drop reorder; bundle code-splitting (possible Phase 11 polish).
+## Bonus planned (nice-to-have, not required)
+- Drag-and-drop field/ticket reorder; live deployment; demo video.

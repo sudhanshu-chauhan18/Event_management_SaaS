@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { adminApi } from '../../api/admin'
 import { errorMessage } from '../../api/client'
+import useDocumentTitle from '../../hooks/useDocumentTitle'
 import { formatDate, STATUS_COLORS } from '../../api/events'
 import { publicUrl } from '../../api/public'
 import { Alert, Badge, Button, Card, PageLoader } from '../../components/ui'
@@ -12,6 +13,7 @@ import { Alert, Badge, Button, Card, PageLoader } from '../../components/ui'
  * endpoints; this page is itself reachable only by an ADMIN (ProtectedRoute).
  */
 export default function AdminPanel() {
+  useDocumentTitle('Admin panel')
   const [stats, setStats] = useState(null)
   const [orgs, setOrgs] = useState([])
   const [events, setEvents] = useState([])

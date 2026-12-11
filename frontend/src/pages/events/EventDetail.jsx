@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { eventsApi, formatDate, formatTime, STATUS_COLORS } from '../../api/events'
 import { publicUrl } from '../../api/public'
 import { errorMessage } from '../../api/client'
+import useDocumentTitle from '../../hooks/useDocumentTitle'
 import { Alert, Badge, Button, Card, PageLoader } from '../../components/ui'
 
 function Detail({ label, value }) {
@@ -24,6 +25,8 @@ export default function EventDetail() {
   const [publishing, setPublishing] = useState(false)
   const [regBusy, setRegBusy] = useState(false)
   const [copied, setCopied] = useState(false)
+
+  useDocumentTitle(event?.name)
 
   useEffect(() => {
     eventsApi

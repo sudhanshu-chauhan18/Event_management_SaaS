@@ -15,7 +15,9 @@ changed live.
 - [Phase 8 — Registration & confirmation](phase08-registration.md)
 - [Phase 9 — Event management & analytics (Modules 9 + 2)](phase09-event-management.md)
 - [Phase 10 — Admin panel (bonus)](phase10-admin-panel.md)
-- _Phase 11 — UI/UX polish (cross-cutting, optional next)_
+- [Phase 11 — UI/UX polish (cross-cutting)](phase11-ui-ux-polish.md)
+
+**All 11 modules complete.** ✅
 
 ## Reference
 - [ER diagram](er-diagram.md) — database schema, grows each phase
@@ -36,4 +38,4 @@ changed live.
 | 8. Participant registration | Phase 8 |
 | 9. Event management dashboard | Phase 9 (participants, search/filter, CSV, charts) |
 | 10. Admin panel (bonus) | Phase 10 ✅ (seeded admin, moderation, org activation) |
-| 11. UI/UX | Phase 11 (cross-cutting) |
+| 11. UI/UX | Phase 11 ✅ (cross-cutting: code-splitting, mobile nav, titles) |

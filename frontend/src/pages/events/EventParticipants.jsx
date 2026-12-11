@@ -5,6 +5,7 @@ import {
 } from 'recharts'
 import { dashboardApi } from '../../api/dashboard'
 import { errorMessage } from '../../api/client'
+import useDocumentTitle from '../../hooks/useDocumentTitle'
 import { Alert, Badge, Button, Card, PageLoader, Select, TextInput } from '../../components/ui'
 
 /**
@@ -24,6 +25,8 @@ export default function EventParticipants() {
   const [q, setQ] = useState('')
   const [ticketId, setTicketId] = useState('')
   const [detail, setDetail] = useState(null)
+
+  useDocumentTitle(stats ? `${stats.eventName} · Participants` : 'Participants')
 
   // Stats load once.
   useEffect(() => {
