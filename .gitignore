@@ -2,6 +2,8 @@
 .env
 .env.local
 *.local.env
+# Local, private Spring Boot overrides (real DB password lives here)
+backend/config/
 
 # ===== Java / Maven (backend) =====
 backend/target/
@@ -16,6 +18,9 @@ frontend-install.log
 # ===== Uploaded files (user content, not source) =====
 backend/uploads/
 uploads/
+
+# ===== Private working docs (local only, not published) =====
+docs/
 
 # ===== Node / React (frontend) =====
 frontend/node_modules/
